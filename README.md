@@ -28,6 +28,20 @@ seu-projeto/
         └── stage-logical-commits, conventional-commits  ← fluxo de commits
 ```
 
+Tudo o que o kit gera fica em `docs/` no seu projeto:
+
+```
+docs/
+├── PRD.md, manifest.md       ← SDD (commitados nos lotes docs(sdd))
+├── features/F0X-<nome>/      ← contract, spec, plan, discovery, quality
+├── quality/  debug/  audit/  ← /code-improve, /debug, /code-audit
+└── sonarqube/  commits/      ← /sonar-fix, /commit
+```
+
+Se o projeto já tem `PRD.md`, `manifest.md`, `features/`, `quality/`,
+`debug/` ou `audit/` na raiz (layout antigo), o comando propõe os
+`git mv` para `docs/` e só move com a sua aprovação.
+
 ## Dependências
 As Provas de dados delegam ao agente `db-reader` (seu, em
 .claude/agents/). Sem ele, essa fase degrada para execução manual.
@@ -90,21 +104,21 @@ relatório, para você executar.
 ## Integrações entre as peças
 - Estágio do plan.md concluído = lote natural de commit → /commit
 - feature-implementer NUNCA commita; reporta "lotes prontos para commit"
-- code-improver grava features/F0X-*/quality.md; você decide cada achado
+- code-improver grava docs/features/F0X-*/quality.md; você decide cada achado
   (aplicar | dispensar), o feature-implementer aplica só os aprovados e
   preenche o Resultado → /commit (fix, perf, test ou refactor). No
   brownfield, o modo discovery faz o raio-X da vizinhança no discovery.md
-- /code-improve: relatório em quality/QUALITY-*.md (ou no quality.md da
+- /code-improve: relatório em docs/quality/QUALITY-*.md (ou no quality.md da
   feature); sem --fix só revisa, com --fix você escolhe os achados numa
   resposta e o feature-implementer aplica → /commit
-- /code-audit: tudo em audit/<data>-<escopo>/ (architecture.md,
+- /code-audit: tudo em docs/audit/<data>-<escopo>/ (architecture.md,
   coverage-ledger.md, candidatos, raw/ e AUDIT.md); gate antes de rodar
   os scanners (comandos e rede aprovados) e, com --fix, gate para escolher
   os achados → feature-implementer → /commit (fix; atualizações de
   dependência viram comandos para você rodar, commitadas como build(deps));
-  a qualidade sai em quality/QUALITY-*.md
+  a qualidade sai em docs/quality/QUALITY-*.md
 - Bug no meio do pipeline → /debug; correção roteada (código | spec |
-  dado | integração) e commitada como fix referenciando debug/BUG-*.md
+  dado | integração) e commitada como fix referenciando docs/debug/BUG-*.md
 - /sonar-fix: Gate 0 confirma a conexão (versão, projeto, quality gate,
   data da última análise); cada lote verde (testes, lint e build locais)
   → /commit; no fim, rescan opcional aprovado e relatório em
@@ -113,7 +127,9 @@ relatório, para você executar.
 - /commit grava todos os lotes e mensagens em docs/commits/COMMITS-*.md;
   você revisa ou edita o arquivo, aprova uma vez e todos os commits saem
   em sequência; o arquivo fica como registro dos hashes
-- manifest.md é a máquina de estados: os comandos retomam de onde pararam
+- docs/manifest.md é a máquina de estados: os comandos retomam de onde pararam
+- o /commit não commita nada de docs/, exceto PRD.md, manifest.md e
+  features/ (lote docs(sdd)); relatórios e planos ficam fora
 
 ---
 
@@ -146,6 +162,20 @@ your-project/
         │   (references/webapi.md + vscode-extension.md)
         └── stage-logical-commits, conventional-commits  ← commit workflow
 ```
+
+Everything the kit generates lives under `docs/` in your project:
+
+```
+docs/
+├── PRD.md, manifest.md       ← SDD (committed in the docs(sdd) batches)
+├── features/F0X-<name>/      ← contract, spec, plan, discovery, quality
+├── quality/  debug/  audit/  ← /code-improve, /debug, /code-audit
+└── sonarqube/  commits/      ← /sonar-fix, /commit
+```
+
+If the project already has `PRD.md`, `manifest.md`, `features/`,
+`quality/`, `debug/` or `audit/` at the root (old layout), the command
+proposes the `git mv` to `docs/` and only moves them with your approval.
 
 ## Dependencies
 The Data Proof phase delegates to the `db-reader` agent (yours, in
@@ -210,21 +240,21 @@ ready-to-run commands in the report.
 ## Integration between the pieces
 - A completed plan.md stage = natural commit batch → /commit
 - feature-implementer NEVER commits; it reports "batches ready to commit"
-- code-improver writes features/F0X-*/quality.md; you decide each finding
+- code-improver writes docs/features/F0X-*/quality.md; you decide each finding
   (apply | dismiss), feature-implementer applies only the approved ones
   and fills in the Result → /commit (fix, perf, test or refactor). In
   brownfield, discovery mode X-rays the neighborhood into discovery.md
-- /code-improve: report in quality/QUALITY-*.md (or in the feature's
+- /code-improve: report in docs/quality/QUALITY-*.md (or in the feature's
   quality.md); without --fix it only reviews, with --fix you pick the
   findings in one reply and feature-implementer applies them → /commit
-- /code-audit: everything in audit/<date>-<scope>/ (architecture.md,
+- /code-audit: everything in docs/audit/<date>-<scope>/ (architecture.md,
   coverage-ledger.md, candidates, raw/ and AUDIT.md); a gate before the
   scanners run (commands and network approved) and, with --fix, a gate to
   pick the findings → feature-implementer → /commit (fix; dependency
   upgrades become commands for you to run, committed as build(deps));
-  quality goes to quality/QUALITY-*.md
+  quality goes to docs/quality/QUALITY-*.md
 - Bug found mid-pipeline → /debug; the fix is routed (code | spec |
-  data | integration) and committed as fix referencing debug/BUG-*.md
+  data | integration) and committed as fix referencing docs/debug/BUG-*.md
 - /sonar-fix: Gate 0 confirms the connection (version, project, quality
   gate, last analysis date); each green batch (local tests, lint and
   build) → /commit; at the end, an approved optional rescan and a report
@@ -233,4 +263,6 @@ ready-to-run commands in the report.
 - /commit writes every batch and message to docs/commits/COMMITS-*.md;
   you review or edit the file, approve once, and all commits run in
   sequence; the file stays as a record of the hashes
-- manifest.md is the state machine: commands resume where they left off
+- docs/manifest.md is the state machine: commands resume where they left off
+- /commit commits nothing under docs/ except PRD.md, manifest.md and
+  features/ (docs(sdd) batch); reports and plans stay out

@@ -36,7 +36,7 @@ task.completed é emitido — spec F03 diz que o board escuta board.updated.
 Fase 4: classificação = INTEGRAÇÃO (gap na Matriz: evento errado).
 Fase 5: sdd-feature-author corrige contratos F03/F04 + cenário novo →
 feature-implementer aplica → regressão verde.
-$ /commit  → fix(kanban): listen to task.completed ... Refs: debug/BUG-...
+$ /commit  → fix(kanban): listen to task.completed ... Refs: docs/debug/BUG-...
 
 ## Dia 20 — brownfield
 $ /sdd-feature comentários nas tarefas com menção @usuário
@@ -89,7 +89,7 @@ board.updated.
 Phase 4: classification = INTEGRATION (Matrix gap: wrong event).
 Phase 5: sdd-feature-author fixes contracts F03/F04 + new scenario →
 feature-implementer applies it → regression suite green.
-$ /commit  → fix(kanban): listen to task.completed ... Refs: debug/BUG-...
+$ /commit  → fix(kanban): listen to task.completed ... Refs: docs/debug/BUG-...
 
 ## Day 20 — brownfield
 $ /sdd-feature task comments with @user mentions
