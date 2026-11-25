@@ -29,7 +29,7 @@
       nenhum evento é emitido.
 
 ## Compatibilidade (brownfield — omitir em greenfield)
-- Áreas/contratos as-is consumidos: [features/_asis/...]
+- Áreas/contratos as-is consumidos: [docs/features/_asis/...]
 - Critérios de regressão:
   - [ ] Dado o fluxo existente X, quando esta feature está ativa,
         então X continua retornando Y (inalterado).

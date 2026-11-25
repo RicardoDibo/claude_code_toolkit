@@ -14,12 +14,12 @@ normalizar). A sessão principal lê a seção "Apresentação no Gate 1".
 ## 2. Regras gerais de execução
 
 - Rode **exatamente** os comandos aprovados no Gate 1, a partir da raiz do repositório.
-- Saída sempre em arquivo JSON/SARIF dentro de `audit/<rodada>/raw/`; nunca cole a saída bruta no chat.
+- Saída sempre em arquivo JSON/SARIF dentro de `docs/audit/<rodada>/raw/`; nunca cole a saída bruta no chat.
 - **Exit code:** 0 = sem achados; 1 = achados encontrados (não é erro); ≥ 2 = erro da ferramenta → lacuna de
   cobertura, com a mensagem de erro resumida. Não tente de novo com outras flags nem rode à mão.
 - **Ordem:** segredos primeiro, depois SAST, SCA, IaC e CodeQL.
-- **Excluir `audit/`** de toda varredura (flag da ferramenta quando houver) e, de qualquer forma, descartar na
-  normalização todo resultado cujo caminho comece com `audit/`: as rodadas anteriores contêm trechos de código
+- **Excluir `docs/audit/`** de toda varredura (flag da ferramenta quando houver) e, de qualquer forma, descartar na
+  normalização todo resultado cujo caminho comece com `docs/audit/`: as rodadas anteriores contêm trechos de código
   e resultados de scanner.
 - Excluir também, quando a ferramenta permitir: `node_modules`, `vendor`, `.venv`, `dist`, `build`, `.git`.
 - Telemetria desligada sempre que houver flag (`--metrics=off` no semgrep).
@@ -31,26 +31,26 @@ normalizar). A sessão principal lê a seção "Apresentação no Gate 1".
 
 | # | Categoria | Ferramenta | Comando | Rede | Observações |
 |---|-----------|-----------|---------|------|-------------|
-| 1 | Segredos (árvore) | gitleaks ≥ 8.19 | `gitleaks dir . --redact --report-format json --report-path audit/<rodada>/raw/gitleaks.json` | não | Em versões anteriores: `gitleaks detect --no-git --source . --redact --report-format json --report-path ...` |
-| 2 | Segredos (histórico, só `deep`) | gitleaks ≥ 8.19 | `gitleaks git . --redact --report-format json --report-path audit/<rodada>/raw/gitleaks-history.json` | não | Antigas: `gitleaks detect --source . --redact ...` |
-| 3 | Segredos (fallback) | trufflehog | `trufflehog filesystem . --json --no-verification --no-update > audit/<rodada>/raw/trufflehog.json` | não | **A saída contém o segredo em claro** (campos `Raw`/`RawV2`): nunca leia esses campos para o chat; apague o arquivo no fim da rodada |
+| 1 | Segredos (árvore) | gitleaks ≥ 8.19 | `gitleaks dir . --redact --report-format json --report-path docs/audit/<rodada>/raw/gitleaks.json` | não | Em versões anteriores: `gitleaks detect --no-git --source . --redact --report-format json --report-path ...` |
+| 2 | Segredos (histórico, só `deep`) | gitleaks ≥ 8.19 | `gitleaks git . --redact --report-format json --report-path docs/audit/<rodada>/raw/gitleaks-history.json` | não | Antigas: `gitleaks detect --source . --redact ...` |
+| 3 | Segredos (fallback) | trufflehog | `trufflehog filesystem . --json --no-verification --no-update > docs/audit/<rodada>/raw/trufflehog.json` | não | **A saída contém o segredo em claro** (campos `Raw`/`RawV2`): nunca leia esses campos para o chat; apague o arquivo no fim da rodada |
 | 4 | Segredos (verificação ativa) | trufflehog | `trufflehog filesystem . --json --only-verified --no-update > ...` | **sim** | Envia cada credencial à API do provedor. Só com pedido explícito do usuário |
-| 5 | SAST multi-linguagem | semgrep | `semgrep scan --metrics=off --config p/security-audit --config p/secrets --exclude audit --exclude node_modules --exclude vendor --json --output audit/<rodada>/raw/semgrep.json` | **sim** (baixa as regras do registry) | Nunca `--config auto` (envia metadados do projeto). Acrescente rulesets da linguagem (`p/python`, `p/javascript`, `p/typescript`, `p/golang`, `p/java`, `p/php`, `p/ruby`) conforme o stack |
+| 5 | SAST multi-linguagem | semgrep | `semgrep scan --metrics=off --config p/security-audit --config p/secrets --exclude docs/audit --exclude node_modules --exclude vendor --json --output docs/audit/<rodada>/raw/semgrep.json` | **sim** (baixa as regras do registry) | Nunca `--config auto` (envia metadados do projeto). Acrescente rulesets da linguagem (`p/python`, `p/javascript`, `p/typescript`, `p/golang`, `p/java`, `p/php`, `p/ruby`) conforme o stack |
 | 6 | SAST (fallback) | opengrep | mesmo comando, trocando `semgrep` por `opengrep` | **sim** | — |
-| 7 | SAST Python | bandit | `bandit -r . -x ./audit,./tests,./.venv,./node_modules -f json -o audit/<rodada>/raw/bandit.json` | não | — |
-| 8 | SAST Go | gosec | `gosec -fmt=json -out=audit/<rodada>/raw/gosec.json -exclude-dir=audit ./...` | não | — |
-| 9 | SAST Ruby/Rails | brakeman | `brakeman -q -f json -o audit/<rodada>/raw/brakeman.json` | não | — |
-| 10 | SCA | osv-scanner v2 | `osv-scanner scan source -r . --format json --output audit/<rodada>/raw/osv.json` | **sim** (osv.dev) | v1: `osv-scanner -r . --format json --output ...` |
-| 11 | SCA (fallback) | trivy | `trivy fs --scanners vuln --skip-dirs audit --format json --output audit/<rodada>/raw/trivy-sca.json .` | **sim** (baixa a DB) | — |
-| 12 | SCA (fallback) | grype | `grype dir:. -o json --file audit/<rodada>/raw/grype.json` | **sim** (baixa a DB) | — |
-| 13 | SCA por ecossistema | npm | `npm audit --json > audit/<rodada>/raw/npm-audit.json` | **sim** | Exige `package-lock.json`; nunca `npm audit fix` |
-| 14 | SCA por ecossistema | pip-audit | `pip-audit -r requirements.txt -f json -o audit/<rodada>/raw/pip-audit.json` | **sim** | Sempre com `-r`: sem ele audita o ambiente local, não o projeto |
-| 15 | SCA por ecossistema | govulncheck | `GOPROXY=off govulncheck -json ./... > audit/<rodada>/raw/govulncheck.json` | **sim** (vuln.go.dev) | `GOPROXY=off` impede baixar módulos; se faltarem no cache, vira lacuna |
-| 16 | SCA por ecossistema | cargo audit | `cargo audit --json > audit/<rodada>/raw/cargo-audit.json` | **sim** (advisory DB) | — |
-| 17 | IaC / container | trivy | `trivy config --skip-dirs audit --format json --output audit/<rodada>/raw/trivy-config.json .` | **sim** (bundle de checks) | — |
-| 18 | IaC (fallback) | checkov | `checkov -d . --skip-path audit -o json --quiet > audit/<rodada>/raw/checkov.json` | não | — |
-| 19 | Dockerfile (fallback) | hadolint | `hadolint -f json Dockerfile > audit/<rodada>/raw/hadolint.json` | não | Um comando por Dockerfile |
-| 20 | Profundo (só `deep`) | CodeQL | `codeql database create audit/<rodada>/codeql-db --language=<lang> --source-root . --build-mode=none` e `codeql database analyze audit/<rodada>/codeql-db codeql/<lang>-queries:codeql-suites/<lang>-security-and-quality.qls --format=sarif-latest --output=audit/<rodada>/raw/codeql.sarif` | não, se os query packs já vêm no bundle | Só linguagens que dispensam build (JS/TS, Python, Ruby, e Java/C#/C++ com `--build-mode=none` quando suportado). Nunca `--download` nem comando de build. Zero resultado exige checar se o banco extraiu arquivos |
+| 7 | SAST Python | bandit | `bandit -r . -x ./docs/audit,./tests,./.venv,./node_modules -f json -o docs/audit/<rodada>/raw/bandit.json` | não | — |
+| 8 | SAST Go | gosec | `gosec -fmt=json -out=docs/audit/<rodada>/raw/gosec.json -exclude-dir=docs/audit ./...` | não | — |
+| 9 | SAST Ruby/Rails | brakeman | `brakeman -q -f json -o docs/audit/<rodada>/raw/brakeman.json` | não | — |
+| 10 | SCA | osv-scanner v2 | `osv-scanner scan source -r . --format json --output docs/audit/<rodada>/raw/osv.json` | **sim** (osv.dev) | v1: `osv-scanner -r . --format json --output ...` |
+| 11 | SCA (fallback) | trivy | `trivy fs --scanners vuln --skip-dirs docs/audit --format json --output docs/audit/<rodada>/raw/trivy-sca.json .` | **sim** (baixa a DB) | — |
+| 12 | SCA (fallback) | grype | `grype dir:. -o json --file docs/audit/<rodada>/raw/grype.json` | **sim** (baixa a DB) | — |
+| 13 | SCA por ecossistema | npm | `npm audit --json > docs/audit/<rodada>/raw/npm-audit.json` | **sim** | Exige `package-lock.json`; nunca `npm audit fix` |
+| 14 | SCA por ecossistema | pip-audit | `pip-audit -r requirements.txt -f json -o docs/audit/<rodada>/raw/pip-audit.json` | **sim** | Sempre com `-r`: sem ele audita o ambiente local, não o projeto |
+| 15 | SCA por ecossistema | govulncheck | `GOPROXY=off govulncheck -json ./... > docs/audit/<rodada>/raw/govulncheck.json` | **sim** (vuln.go.dev) | `GOPROXY=off` impede baixar módulos; se faltarem no cache, vira lacuna |
+| 16 | SCA por ecossistema | cargo audit | `cargo audit --json > docs/audit/<rodada>/raw/cargo-audit.json` | **sim** (advisory DB) | — |
+| 17 | IaC / container | trivy | `trivy config --skip-dirs docs/audit --format json --output docs/audit/<rodada>/raw/trivy-config.json .` | **sim** (bundle de checks) | — |
+| 18 | IaC (fallback) | checkov | `checkov -d . --skip-path docs/audit -o json --quiet > docs/audit/<rodada>/raw/checkov.json` | não | — |
+| 19 | Dockerfile (fallback) | hadolint | `hadolint -f json Dockerfile > docs/audit/<rodada>/raw/hadolint.json` | não | Um comando por Dockerfile |
+| 20 | Profundo (só `deep`) | CodeQL | `codeql database create docs/audit/<rodada>/codeql-db --language=<lang> --source-root . --build-mode=none` e `codeql database analyze docs/audit/<rodada>/codeql-db codeql/<lang>-queries:codeql-suites/<lang>-security-and-quality.qls --format=sarif-latest --output=docs/audit/<rodada>/raw/codeql.sarif` | não, se os query packs já vêm no bundle | Só linguagens que dispensam build (JS/TS, Python, Ruby, e Java/C#/C++ com `--build-mode=none` quando suportado). Nunca `--download` nem comando de build. Zero resultado exige checar se o banco extraiu arquivos |
 
 **Sem nenhuma ferramenta de SCA, ou sem rede aprovada:** SCA fica **"não avaliado"** no relatório, com a lista
 de manifests e lockfiles encontrados e as dependências sem versão fixada (isso o Grep consegue provar).

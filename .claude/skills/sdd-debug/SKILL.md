@@ -19,7 +19,7 @@ Imagens são evidência primária, mas evidência ≠ conclusão. Para cada imag
 
 ### Funcionamento teórico (descrição do usuário)
 6. Reformule o comportamento esperado em passos concretos e confirme com o usuário.
-7. **Projeto SDD:** cruze com os artefatos — leia o `contract.md` e o `spec.md` da feature envolvida (via `manifest.md`/`features/`). Três situações, registre qual é:
+7. **Projeto SDD:** cruze com os artefatos — leia o `contract.md` e o `spec.md` da feature envolvida (via `docs/manifest.md`/`docs/features/`). Três situações, registre qual é:
    - Teoria do usuário == artefatos → esperado formalizado; bug provável no código.
    - Teoria ≠ artefatos → conflito de expectativa: o "bug" pode ser o sistema cumprindo o contrato. Mostre a divergência ANTES de investigar código — talvez o que precisa mudar seja o artefato (mudança de escopo, não bug).
    - Não coberto pelos artefatos → gap de spec; o debug vai gerar atualização de artefato além da correção.
@@ -56,10 +56,10 @@ Classifique: **código** (artefato certo, implementação diverge) | **spec/cont
 - **Dado** → script de correção reversível (nunca UPDATE ad-hoc sem registro) + correção da validação que permitiu o estado; `db-reader` valida antes/depois.
 - **Integração** → linha na Matriz do PRD + contratos dos dois lados + cenário de integração novo, via `sdd-feature-author`.
 
-Correção verificada = commit via fluxo `/commit` (tipo `fix`, corpo referenciando `debug/BUG-...md`). Fora de projeto SDD: mesmos princípios sem roteamento — correção mínima + regressão, sempre.
+Correção verificada = commit via fluxo `/commit` (tipo `fix`, corpo referenciando `docs/debug/BUG-...md`). Fora de projeto SDD: mesmos princípios sem roteamento — correção mínima + regressão, sempre.
 
 ## Fase 6 — Relatório
-Use `references/bug-report-template.md` (leia antes). Salve em `debug/BUG-<data>-<slug>.md`. Antes de cada sessão nova, Grep em `debug/` por sintomas parecidos — bugs recorrentes são reconhecidos, não re-investigados.
+Use `references/bug-report-template.md` (leia antes). Salve em `docs/debug/BUG-<data>-<slug>.md`. Se existir `debug/` na raiz (layout antigo), proponha `git mv debug docs/debug` e mova só com aprovação; recusado, inclua `debug/` no Grep. Antes de cada sessão nova, Grep em `docs/debug/` por sintomas parecidos — bugs recorrentes são reconhecidos, não re-investigados.
 
 ## Regras da sessão
 - Nunca proponha "limpar cache / reinstalar / try-catch" como primeira resposta — supressão de sintoma não é debug.

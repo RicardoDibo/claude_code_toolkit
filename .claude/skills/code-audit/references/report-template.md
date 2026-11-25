@@ -1,9 +1,9 @@
 # Formatos dos artefatos do /code-audit
 
-Todos ficam em `audit/<AAAA-MM-DD>-<escopo>/`:
+Todos ficam em `docs/audit/<AAAA-MM-DD>-<escopo>/`:
 
 ```
-audit/
+docs/audit/
 ├── exclusions.local.md          ← opcional, mantido pelo usuário (prevalece sobre exclusions.md)
 └── <AAAA-MM-DD>-<escopo>/
     ├── architecture.md          ← audit-recon (Fase 1)
@@ -128,7 +128,7 @@ Rede aprovada: <comandos [rede] aprovados | nenhuma>
 Ledger: <n> unidades — <n> cobertas / <n> sem candidato / <n> não avaliadas
 Candidatos: <n> | Descartados: <n> | CONFIRMED: <n> | PLAUSIBLE: <n> | Cortados pelo máximo: <n>
 Comandos de verificação do projeto: <testes> / <lint> / <build>
-Qualidade: <quality/QUALITY-...md | não rodou (--so-seg)>
+Qualidade: <docs/quality/QUALITY-...md | não rodou (--so-seg)>
 
 ## Resumo
 | ID | Sev. | Classe | Arquivo:linha | Achado (≤60 caracteres) | Veredito | Conf. | Toca contrato | Decisão |
@@ -155,7 +155,7 @@ Qualidade: <quality/QUALITY-...md | não rodou (--so-seg)>
 **Resultado:** _(preenchido pelo feature-implementer: aplicado | não aplicado — motivo)_
 
 ## Qualidade
-Resumo da tabela do code-improver (IDs `Q…`, severidade, achado) e o link para `quality/QUALITY-...md`,
+Resumo da tabela do code-improver (IDs `Q…`, severidade, achado) e o link para `docs/quality/QUALITY-...md`,
 onde ficam os detalhes, a Decisão e o Resultado dos `Q…`.
 
 ## Precisa de verificação

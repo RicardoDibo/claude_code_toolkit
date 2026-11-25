@@ -16,18 +16,18 @@ Prepara commits pequenos e coesos a partir de um working directory bagunçado. U
 
 2. **Exclusões (nunca entram em stage):**
    - `CLAUDE.md` (qualquer capitalização)
-   - Diretórios `doc/`, `docs/`, `.claude/`, `.github/`, `.vscode/` (inclui os planos do `/commit` em `docs/commits/`)
+   - Diretórios `doc/`, `docs/`, `.claude/`, `.github/`, `.vscode/` (inclui os planos do `/commit` em `docs/commits/` e os relatórios em `docs/sonarqube/`, `docs/quality/`, `docs/debug/` e `docs/audit/`). **Exceção:** os artefatos SDD `docs/PRD.md`, `docs/manifest.md` e `docs/features/**` não são excluídos; eles formam os lotes `docs(sdd)` do passo 3
    - O próprio `.gitignore`
    - Qualquer coisa casando com padrões do `.gitignore` (cheque com `git check-ignore` em caso de dúvida)
    - Arquivos com cara de segredo (`.env*`, `*.pem`, `credentials*`, dumps): além de não stagear, ALERTE o usuário
    - Se o usuário pedir explicitamente para incluir algo desta lista, confirme uma vez e obedeça (exceto segredos — para esses, recomende template `.example`)
 
 3. **Agrupe em vertical slices.** Cada lote é um conjunto pequeno de arquivos que juntos contam UMA mudança conceitual — ex: todos os arquivos do módulo "auth" através das camadas (Api, Application, Domain, Infra), não "todos os arquivos da pasta Domain". Critérios de corte, em ordem:
-   - **Projeto SDD**: os estágios do `plan.md` da feature são a fronteira natural — um lote por estágio concluído (o checkpoint do estágio é a prova de que o lote é commitável). Consulte `features/F0X-*/plan.md` e o `manifest.md`.
+   - **Projeto SDD**: os estágios do `plan.md` da feature são a fronteira natural — um lote por estágio concluído (o checkpoint do estágio é a prova de que o lote é commitável). Consulte `docs/features/F0X-*/plan.md` e o `docs/manifest.md`.
    - Feature/módulo funcional (vertical slice)
    - Tipo de mudança (refactor puro separado de feature; formatação separada de lógica)
    - Dependência: se o lote B não compila sem o A, A vem primeiro
-   - Arquivos de artefato SDD (`PRD.md`, `manifest.md`, `features/**`) formam lotes próprios (`docs(sdd): ...`), nunca misturados com código
+   - Arquivos de artefato SDD (`docs/PRD.md`, `docs/manifest.md`, `docs/features/**`; num projeto com o layout antigo, os mesmos caminhos na raiz) formam lotes próprios (`docs(sdd): ...`), nunca misturados com código
 
 4. **Regras de stage (invioláveis):**
    - NUNCA `git add .`, `git add -A`, `git add -u` nem diretórios inteiros grandes

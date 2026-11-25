@@ -2,7 +2,7 @@
 
 Usados quando a ferramenta da categoria está ausente, sem rede aprovada, ou com `--sem-ferramentas`.
 Sintaxe de regex do ripgrep (ferramenta Grep do Claude Code, sem lookahead/lookbehind). Os padrões estão em
-listas, não em tabelas, para que `|` seja sempre alternância. Exclua sempre `audit/`, `node_modules/`,
+listas, não em tabelas, para que `|` seja sempre alternância. Exclua sempre `docs/audit/`, `node_modules/`,
 `vendor/`, `.venv/`, `dist/`, `build/`.
 
 **Um hit de grep é uma pista, nunca um achado.** Cada hit precisa de leitura do contexto e de trace

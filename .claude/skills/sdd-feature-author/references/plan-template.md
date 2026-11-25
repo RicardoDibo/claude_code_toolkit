@@ -6,7 +6,7 @@
 ## Contexto para o Implementador
 - Leia antes de codar: contract.md (fronteiras), spec.md (como),
   discovery.md se existir (realidade do sistema)
-- Contratos upstream: features/F0Y-*/contract.md
+- Contratos upstream: docs/features/F0Y-*/contract.md
 - NÃO altere saídas prometidas em contract.md sem aprovação humana
 
 ## Estágio 0 — Guarda de regressão (brownfield; omitir em greenfield)
@@ -32,7 +32,7 @@
 - [ ] Conferir tabela de Rastreabilidade do spec.md
 - [ ] Marcar todos os CAs ✔ com evidência (log do teste/comando)
 - [ ] Brownfield: guarda de regressão AINDA verde
-- Checkpoint: tudo verde; atualizar manifest.md (Implementada ✔;
+- Checkpoint: tudo verde; atualizar docs/manifest.md (Implementada ✔;
   "Contratos verificados" só após auditoria da wave)
 ```
 

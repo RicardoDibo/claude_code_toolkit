@@ -1,7 +1,7 @@
 # Falsos positivos, exclusões e racionalizações a rejeitar
 
 Lida pelo `security-hunter` (para não gerar candidato inútil) e pelo `finding-verifier` (para descartar).
-O projeto pode acrescentar ou anular itens em `audit/exclusions.local.md`, que prevalece sobre esta lista;
+O projeto pode acrescentar ou anular itens em `docs/audit/exclusions.local.md`, que prevalece sobre esta lista;
 um `SECURITY_MODEL.md` com exclusões explícitas também prevalece.
 
 ## 1. Não reportar

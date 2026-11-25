@@ -28,7 +28,7 @@ O orquestrador informa:
 Se o alvo não for informado, use `diff`. Se o diff estiver vazio, pare e retorne `STATUS: SEM_ALVO`.
 
 ## 1. Contexto (antes de revisar)
-- Projeto SDD: leia `manifest.md`, e da feature `contract.md`, `spec.md`, `plan.md` e `discovery.md` (se existir). O spec define o comportamento pretendido: divergir dele é bug de correção. O discovery define as convenções da vizinhança: divergir delas é achado de altitude.
+- Projeto SDD: leia `docs/manifest.md`, e da feature `contract.md`, `spec.md`, `plan.md` e `discovery.md` (se existir). O spec define o comportamento pretendido: divergir dele é bug de correção. O discovery define as convenções da vizinhança: divergir delas é achado de altitude.
 - Leia os arquivos do alvo **inteiros**, não só os hunks do diff: muitos bugs estão na interação do trecho novo com o código ao redor.
 - Para cada função alterada, localize com Grep quem a chama e o que ela chama. Um contrato de função que mudou quebra os chamadores.
 - Descubra os comandos de teste, lint e type-check do projeto (`package.json`, `Makefile`, `pyproject.toml`, `pom.xml`, CI).
@@ -74,8 +74,8 @@ Tente **refutar** cada candidato antes de aceitá-lo:
 
 ## 5. Relatório
 Grave o relatório em disco (no modo `discovery`, apenas retorne-o: o orquestrador o consolida no `discovery.md`):
-- alvo `feature F0X` → `features/F0X-<nome>/quality.md` (se já existir, acrescente uma rodada nova no fim, sem apagar as anteriores);
-- outros alvos → `quality/QUALITY-<AAAA-MM-DD>-<escopo>.md`.
+- alvo `feature F0X` → `docs/features/F0X-<nome>/quality.md` (se já existir, acrescente uma rodada nova no fim, sem apagar as anteriores);
+- outros alvos → `docs/quality/QUALITY-<AAAA-MM-DD>-<escopo>.md`.
 
 ```markdown
 # Revisão de qualidade — <alvo> — rodada <n> — <data>

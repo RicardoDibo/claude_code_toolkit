@@ -39,7 +39,7 @@ Rodadas curtas (2-4 perguntas por vez, nunca um questionário gigante). Se o usu
 
 ## Fase 2 — Geração do PRD
 
-Gere `PRD.md` com EXATAMENTE esta estrutura:
+Gere `docs/PRD.md` com EXATAMENTE esta estrutura (os artefatos SDD ficam sempre em `docs/`; se houver `PRD.md` ou `manifest.md` na raiz, proponha `git mv` para `docs/` e mova só com aprovação; recusado, siga na raiz):
 
 ```markdown
 # PRD — [Nome do Produto]
@@ -81,7 +81,7 @@ Gere `PRD.md` com EXATAMENTE esta estrutura:
 
 ## Fase 3 — Harness de Qualidade
 
-Após aprovação do PRD, gere o `manifest.md` na raiz:
+Após aprovação do PRD, gere o `docs/manifest.md`:
 
 ```markdown
 # Manifest — [Produto]
@@ -98,11 +98,12 @@ Próximo passo: skill **sdd-feature-author** para gerar os artefatos de cada fea
 
 ```
 projeto/
-├── PRD.md
-├── manifest.md
-└── features/
-    └── F01-autenticacao/
-        ├── contract.md   ← escrito PRIMEIRO
-        ├── spec.md
-        └── plan.md
+└── docs/
+    ├── PRD.md
+    ├── manifest.md
+    └── features/
+        └── F01-autenticacao/
+            ├── contract.md   ← escrito PRIMEIRO
+            ├── spec.md
+            └── plan.md
 ```

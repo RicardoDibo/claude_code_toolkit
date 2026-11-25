@@ -13,7 +13,7 @@ a superestimar severidade; você é o contrapeso. Um relatório curto e certo é
 ## Entrada esperada
 O orquestrador informa a pasta da rodada, os arquivos `candidates-*.md` e os IDs do lote (até 16). Leia, antes de
 começar: `architecture.md` da rodada, `.claude/skills/code-audit/references/exclusions.md`,
-`.claude/skills/code-audit/references/report-template.md` (§ 4 e § 5), `audit/exclusions.local.md` se existir,
+`.claude/skills/code-audit/references/report-template.md` (§ 4 e § 5), `docs/audit/exclusions.local.md` se existir,
 e a `attack-classes/<classe>.md` de cada classe presente no lote.
 
 ## Protocolo por candidato

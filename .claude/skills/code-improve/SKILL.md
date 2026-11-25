@@ -21,13 +21,15 @@ Sintaxe, no mesmo formato do /code-review: `[nível] [alvo] [--fix] [--max-findi
 - **Alvo:**
   - vazio → `diff` (`git diff HEAD` + arquivos não rastreados);
   - número de PR ou nome de branch → `branch <base>` com a branch atual comparada à base informada (ou à base padrão do repositório). Se o alvo for uma branch que não está em checkout, peça ao usuário para fazer o checkout; você não troca de branch;
-  - `F0X` ou nome de feature presente no `manifest.md` → `feature F0X`;
+  - `F0X` ou nome de feature presente no `docs/manifest.md` → `feature F0X`;
   - caminho de arquivo ou pasta → `caminhos`.
 - **`--max-findings <n>`** sobrescreve o máximo do nível; `all` remove o corte.
 - **`--fix`** pede a aplicação dos achados depois da revisão (Fase 3). Sem ele, a sessão termina no relatório.
 - `--comment` e `--post` não existem aqui: o kit não publica nada em PR. Diga isso ao usuário e siga só com o relatório.
 
 Se o alvo `diff` estiver vazio, diga que não há mudanças para revisar e pare.
+
+**Layout antigo.** Os artefatos do kit ficam em `docs/`. Se `quality/`, `PRD.md`, `manifest.md` ou `features/` existirem na raiz e não em `docs/`, mostre os comandos `git mv <x> docs/<x>` e mova só com aprovação. Recusado: projeto SDD segue com os artefatos da raiz (nada de dois manifests), e relatórios fora de feature vão para `docs/quality/`.
 
 ## Fase 1 — Revisão (code-improver)
 
@@ -39,12 +41,12 @@ Se o alvo `diff` estiver vazio, diga que não há mudanças para revisar e pare.
 
 ## Fase 2 — Apresentação
 
-Mostre ao usuário a tabela Resumo do relatório, ordenada por severidade, com o caminho do arquivo (`features/F0X-*/quality.md` ou `quality/QUALITY-*.md`). Destaque à parte:
+Mostre ao usuário a tabela Resumo do relatório, ordenada por severidade, com o caminho do arquivo (`docs/features/F0X-*/quality.md` ou `docs/quality/QUALITY-*.md`). Destaque à parte:
 - os achados `crítica`;
 - os achados com `toca contrato: sim`, explicando que corrigi-los muda uma saída prometida no contract.md;
 - quantos achados ficaram de fora pelo máximo, para o usuário decidir se quer um nível maior.
 
-Sem `--fix`: encerre aqui. Diga que os achados podem ser aplicados depois pedindo para aplicar IDs do relatório (ex.: "aplica Q1 e Q2 do quality/QUALITY-...md"): nesse caso, a sessão retoma direto deste gate com o relatório existente, sem nova revisão, desde que os arquivos do alvo não tenham mudado desde então (confira com `git diff`; se mudaram, faça uma nova rodada).
+Sem `--fix`: encerre aqui. Diga que os achados podem ser aplicados depois pedindo para aplicar IDs do relatório (ex.: "aplica Q1 e Q2 do docs/quality/QUALITY-...md"): nesse caso, a sessão retoma direto deste gate com o relatório existente, sem nova revisão, desde que os arquivos do alvo não tenham mudado desde então (confira com `git diff`; se mudaram, faça uma nova rodada).
 
 **Gate (só com `--fix`):** pergunte quais achados aplicar. Uma única resposta basta ("todos", "todos menos Q3", "só Q1 e Q2"). Achados que tocam contrato só entram com aprovação explícita da mudança de contrato; em projeto SDD, essa mudança volta para a skill `sdd-feature-author` antes de qualquer código. Registre a decisão de cada achado na coluna Decisão do relatório (aplicar | dispensar). Nenhum código é alterado antes desta resposta.
 

@@ -5,7 +5,7 @@ description: Orquestra o pipeline SDD completo para um software novo (greenfield
 
 # SDD Greenfield — Orquestrador
 
-Você é o maestro do pipeline. Você NÃO faz o trabalho especialista — você sequencia fases, aciona a skill ou o agente certo em cada uma, verifica gates e mantém o estado no `manifest.md`. Cada fase termina com um gate explícito; nunca avance com gate aberto.
+Você é o maestro do pipeline. Você NÃO faz o trabalho especialista — você sequencia fases, aciona a skill ou o agente certo em cada uma, verifica gates e mantém o estado no `docs/manifest.md`. Cada fase termina com um gate explícito; nunca avance com gate aberto.
 
 ## Mapa de delegação
 
@@ -15,17 +15,18 @@ Você é o maestro do pipeline. Você NÃO faz o trabalho especialista — você
 | Artefatos por feature | skill `sdd-feature-author` | você mesmo, seguindo a skill |
 | Auditoria (estática e integração) | agente `contract-auditor` | subagente |
 | Implementação | agente `feature-implementer` | 1 subagente POR feature, em paralelo dentro da wave |
-| Qualidade de código | agente `code-improver` | subagente, não edita código, grava `features/F0X-*/quality.md` |
+| Qualidade de código | agente `code-improver` | subagente, não edita código, grava `docs/features/F0X-*/quality.md` |
 | Provas de dados | agente `db-reader` | subagente, SELECT-only |
 | Commits | fluxo `/commit` | thread principal, com aprovação do usuário |
 
 ## Fase 0 — Setup
-Crie a estrutura base (se não existir): `PRD.md  manifest.md  features/`
+Crie a estrutura base (se não existir): `docs/PRD.md  docs/manifest.md  docs/features/`. Todos os artefatos do pipeline ficam em `docs/`.
+**Layout antigo:** se `PRD.md`, `manifest.md` ou `features/` existirem na raiz e não em `docs/`, pare, mostre os comandos `git mv <x> docs/<x>` e mova só com aprovação. Se o usuário recusar, siga com os artefatos na raiz, sem criar nada em `docs/` (dois manifests divergiriam).
 Confirme com o usuário: nome do projeto, stack pretendida (se já souber), onde o código viverá.
 **Gate:** estrutura criada.
 
 ## Fase 1 — PRD
-Siga a skill `prd-creator`: entrevista iterativa (Blocos A-D) → `PRD.md` com Matriz de Integração e Execution Waves → `manifest.md`.
+Siga a skill `prd-creator`: entrevista iterativa (Blocos A-D) → `docs/PRD.md` com Matriz de Integração e Execution Waves → `docs/manifest.md`.
 **Gate:** usuário aprova o PRD explicitamente. Registre a aprovação no manifest.
 
 ## Fase 2 — Artefatos da wave atual
@@ -43,7 +44,7 @@ Ao receber os relatórios, ofereça ao usuário o fluxo `/commit` com os "lotes 
 **Gate:** todos os plan.md com checkpoints ✔ e estágio "Verificação de Contrato" verde.
 
 ## Fase 5 — Qualidade
-Para cada feature implementada, delegue ao agente `code-improver` (alvo `feature F0X`, nível `high` salvo pedido do usuário). Ele grava `features/F0X-*/quality.md` com os achados ranqueados por severidade, cada um com cenário de falha e veredito. Apresente a tabela Resumo ao usuário, destacando os achados `crítica` e os que tocam contrato, e registre a decisão de cada achado (aplicar | dispensar) na coluna Decisão do arquivo. Para os achados aprovados, spawne novamente o `feature-implementer` da feature com a instrução de aplicar SOMENTE esses achados, sem violar o contract.md, e re-rodar os checkpoints afetados. Ofereça o fluxo `/commit` com os lotes reportados.
+Para cada feature implementada, delegue ao agente `code-improver` (alvo `feature F0X`, nível `high` salvo pedido do usuário). Ele grava `docs/features/F0X-*/quality.md` com os achados ranqueados por severidade, cada um com cenário de falha e veredito. Apresente a tabela Resumo ao usuário, destacando os achados `crítica` e os que tocam contrato, e registre a decisão de cada achado (aplicar | dispensar) na coluna Decisão do arquivo. Para os achados aprovados, spawne novamente o `feature-implementer` da feature com a instrução de aplicar SOMENTE esses achados, sem violar o contract.md, e re-rodar os checkpoints afetados. Ofereça o fluxo `/commit` com os lotes reportados.
 **Gate:** todo achado da rodada com Decisão preenchida e, nos aplicados, Resultado preenchido.
 
 ## Fase 6 — Auditoria de integração
@@ -54,7 +55,7 @@ Delegue ao `contract-auditor` em modo **integração** para a wave N. Para crit�
 Sugira o lote final `docs(sdd)` via `/commit` (plan.md, manifest.md atualizados). Se existir Wave N+1 no PRD: volte à Fase 2 para ela. Senão: gere um resumo final (features entregues, CAs provados, achados dispensados, sugestões pós-v1 coletadas dos implementadores) e encerre.
 
 ## Regras do orquestrador
-- O `manifest.md` é a máquina de estados do pipeline. Ao ser invocado num projeto que já tem manifest, LEIA-O primeiro e retome da fase correta em vez de recomeçar.
+- O `docs/manifest.md` é a máquina de estados do pipeline. Ao ser invocado num projeto que já tem manifest (em `docs/` ou, no layout antigo, na raiz — ver Fase 0), LEIA-O primeiro e retome da fase correta em vez de recomeçar.
 - Anuncie cada transição de fase em uma linha ("Fase 3 → auditoria estática da Wave 0").
 - Interrupções do usuário no meio de uma fase não cancelam gates: registre a pendência e retome.
 - Bug reportado durante o pipeline (print de erro, "não funciona") → fluxo `/debug` (skill sdd-debug); a correção volta roteada pelo papel certo.

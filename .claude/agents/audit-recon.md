@@ -12,7 +12,7 @@ e siga.
 
 ## Entrada esperada
 O orquestrador informa: alvo (`repo`, `diff`, `branch <base>` ou `caminhos`), perfil (`quick`, `standard`,
-`deep`), a pasta da rodada (`audit/<AAAA-MM-DD>-<escopo>/`), o contexto da Fase 0 (spec.md, SECURITY.md,
+`deep`), a pasta da rodada (`docs/audit/<AAAA-MM-DD>-<escopo>/`), o contexto da Fase 0 (spec.md, SECURITY.md,
 rodadas anteriores, exclusões locais) e se `--sem-ferramentas` está ligado. Se o alvo `diff` ou `branch`
 estiver vazio, retorne `STATUS: SEM_ALVO`.
 
@@ -60,7 +60,7 @@ na pasta da rodada. Retorne:
 
 ```
 STATUS: RECON_PRONTO | SEM_ALVO
-Pasta: audit/<rodada>/
+Pasta: docs/audit/<rodada>/
 Resumo (≤10 linhas): stack, nº de entry points, fronteiras principais, padrões de segurança do projeto
 Ledger: <n> unidades — por classe: injection <n>, authz <n>, ...; classes que não se aplicam: ...
 Ferramentas: tabela categoria | ferramenta | instalada (versão) ou ausente → fallback

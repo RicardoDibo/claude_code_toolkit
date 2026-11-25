@@ -1,6 +1,6 @@
 # Template — Relatório de Debug
 
-Salvar como: debug/BUG-YYYY-MM-DD-<slug>.md
+Salvar como: docs/debug/BUG-YYYY-MM-DD-<slug>.md
 
 ```markdown
 # BUG — [título curto do sintoma]

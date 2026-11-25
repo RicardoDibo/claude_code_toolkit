@@ -32,6 +32,6 @@ Antes de tudo, procure em `docs/commits/` um `COMMITS-*.md` com lotes `pendente`
 ## Regras
 - NUNCA `git push` — fora do escopo deste fluxo; apenas mencione ao final que os commits são locais.
 - NUNCA `git add .` / `-A`, nem commit --amend ou rebase, salvo pedido explícito.
-- O plano em `docs/commits/` nunca entra em commit (`docs/` está nas exclusões do stager).
+- O plano em `docs/commits/` nunca entra em commit: `docs/` está nas exclusões do stager, com exceção só dos artefatos SDD (`docs/PRD.md`, `docs/manifest.md`, `docs/features/**`).
 - Mensagens são commitadas exatamente como estão no arquivo aprovado; não as "melhore" durante a execução.
 - Depois do "ok", não peça novas aprovações: as únicas interrupções são as falhas listadas no passo 4.
