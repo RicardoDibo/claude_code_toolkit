@@ -1,0 +1,39 @@
+name: Itens não testados viram issues
+
+on:
+  pull_request:
+    types: [opened, edited, reopened]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Número do PR / PR number
+        required: true
+        type: number
+
+permissions: {}
+
+concurrency:
+  group: untested-to-issues-${{ github.event.pull_request.number || inputs.pr }}
+  cancel-in-progress: false
+
+jobs:
+  issues:
+    name: Abrir issues dos itens não testados
+    # PRs de forks ficam de fora: o repo é público e qualquer pessoa poderia gerar issues.
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read # baixar o script
+      issues: write # criar as issues e a etiqueta
+      pull-requests: read # ler a descrição do PR
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Criar as issues que faltam
+        # O script busca a descrição do PR pela API; o texto nunca passa pelo shell.
+        run: node .github/scripts/untested-to-issues.js
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr }}
