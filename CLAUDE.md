@@ -49,4 +49,5 @@ Ao criar ou editar qualquer peça, preserve estes contratos entre elas:
 - Estilo: imperativo e denso, com fases numeradas, **Gate:** em negrito e uma seção final "Regras da sessão" ou "Proibições". Referências longas (templates, formatos) ficam em `references/`, e a skill manda lê-las antes de usar.
 - Ao adicionar uma peça, atualize o README nas duas línguas: a árvore de instalação, a tabela de comandos e "Integrações entre as peças".
 - `.claude/settings.json` só permite `git status`, `git add` e `git commit -m`. Os scanners do /code-audit não entram aqui: quem quiser evitar os prompts libera no `settings.local.json` do próprio projeto.
+- PRs deste repo usam `.github/pull_request_template.md` (PT-BR e EN, mesmos itens na mesma ordem). Cada item de "Não testado" / "Not tested" vira uma issue ao abrir o PR (`.github/workflows/untested-to-issues.yml`; testes: `node --test .github/scripts/untested-to-issues.test.js`). Isso é só deste repo: não faz parte do kit em `.claude/`.
 - A diretriz de projeto do /code-audit, com as fontes e as decisões, está em `docs/diretrizes/code-audit.md`.
