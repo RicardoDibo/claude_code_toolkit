@@ -3,12 +3,27 @@
 *[Read this in English](#sdd-kit-full--spec-driven-development-for-claude-code)*
 
 ## Instalação
-Copie o conteúdo para a raiz do projeto (merge com o .claude/ existente —
-seus settings.json e agents atuais não são tocados):
+Copie só a pasta `.claude/` do kit para a raiz do projeto, fazendo merge com
+a existente. Arquivos com o mesmo nome dos do kit são substituídos; os
+demais ficam como estão.
+
+**Cuidado com o `settings.json`:** o kit traz o dele. Se o projeto já tem um
+`.claude/settings.json`, não o substitua: acrescente à mão as entradas de
+`permissions.allow` do kit. No Bash (ou Git Bash), a partir do seu projeto:
+
+```bash
+KIT=/caminho/do/claude_code_toolkit
+mkdir -p .claude
+cp -r "$KIT"/.claude/{commands,agents,skills} .claude/
+[ -e .claude/settings.json ] || cp "$KIT/.claude/settings.json" .claude/
+```
+
+Resultado:
 
 ```
 seu-projeto/
 └── .claude/
+    ├── settings.json  ← só se você ainda não tem um
     ├── commands/  sdd-new, sdd-feature, debug,           ← pontos de entrada (/)
     │              code-improve, code-audit, sonar-fix, commit
     ├── agents/    feature-implementer, contract-auditor,
@@ -138,12 +153,27 @@ relatório, para você executar.
 *[Leia isto em Português](#sdd-kit-completo--spec-driven-development-para-claude-code)*
 
 ## Installation
-Copy the contents into your project root (merges with your existing
-.claude/ — your current settings.json and agents are left untouched):
+Copy only the kit's `.claude/` folder into your project root, merging it
+with the existing one. Files with the same name as the kit's are replaced;
+everything else stays as it is.
+
+**Watch out for `settings.json`:** the kit ships its own. If the project
+already has a `.claude/settings.json`, do not replace it: add the kit's
+`permissions.allow` entries by hand. In Bash (or Git Bash), from your project:
+
+```bash
+KIT=/path/to/claude_code_toolkit
+mkdir -p .claude
+cp -r "$KIT"/.claude/{commands,agents,skills} .claude/
+[ -e .claude/settings.json ] || cp "$KIT/.claude/settings.json" .claude/
+```
+
+Result:
 
 ```
 your-project/
 └── .claude/
+    ├── settings.json  ← only if you do not have one yet
     ├── commands/  sdd-new, sdd-feature, debug,           ← entry points (/)
     │              code-improve, code-audit, sonar-fix, commit
     ├── agents/    feature-implementer, contract-auditor,
