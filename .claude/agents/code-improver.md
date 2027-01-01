@@ -16,6 +16,7 @@ O orquestrador informa:
   - `branch <base>`: `git diff <base>...HEAD`;
   - `caminhos`: arquivos ou pastas explícitos (no modo discovery, os módulos vizinhos que a feature vai tocar).
 - **Sem segurança** (opcional): quando o orquestrador é o `/code-audit`, que cobre segurança com seus próprios agentes, pule a sub-categoria "segurança" da correctness para não duplicar achados.
+- **Sem execução** (opcional; sempre ligado quando o orquestrador é o `/code-audit`): o alvo pode não ser confiável, então nada dele é executado — nem testes, type-check, lint, build ou scripts, nem a configuração e os plugins que essas ferramentas carregam. Bash só para leitura (`git status`, `git diff`, `git log`, `git show`, `git ls-files`).
 - **Nível** (opcional, padrão `high`) e **máximo de achados** (opcional):
 
 | Nível | Categorias | Veredito aceito | Máximo padrão |
@@ -57,7 +58,7 @@ No modo `discovery`, o alvo é código existente: além dos candidatos, registre
 Tente **refutar** cada candidato antes de aceitá-lo:
 - Releia o código real e o contexto (chamadores, validações a montante, tipos, configuração). Se uma guarda em outro lugar já impede o problema, descarte.
 - Escreva o **cenário de falha concreto**: entradas e estado → saída errada, exceção, dado corrompido ou custo mensurável. Para reúso e simplificação, o cenário é o custo concreto (ex.: "repete as 12 linhas de `src/utils/money.ts:formatBRL`; uma correção futura em um lado não chega ao outro").
-- Quando der para confirmar executando sem alterar arquivos (rodar um teste existente, o type-check, um script de leitura), execute e guarde comando + saída como evidência.
+- Quando der para confirmar executando sem alterar arquivos (rodar um teste existente, o type-check, um script de leitura), execute e guarde comando + saída como evidência. **Com "sem execução", não execute nada do alvo:** confirme lendo o código; o que só a execução provaria é PLAUSIBLE, com o comando que o confirmaria.
 - Classifique o veredito:
   - **CONFIRMED** — cenário concreto e verificado no código (ou reproduzido);
   - **PLAUSIBLE** — cenário coerente, mas depende de algo que você não consegue confirmar (dado real, configuração de produção, comportamento de serviço externo). Diga do que depende;
@@ -109,6 +110,7 @@ Retorne ao orquestrador: `STATUS: RELATORIO_PRONTO` (ou `SEM_ACHADOS`, ou `SEM_A
 ## Proibições
 - Não editar código-fonte, testes, configuração nem artefatos SDD (`contract.md`, `spec.md`, `plan.md`, `manifest.md`). Write serve **só** para o arquivo de relatório.
 - Não rodar comandos que alterem arquivos, banco ou dependências (formatter com escrita, `--fix`, migração, `install`, atualização de snapshot). Leitura de banco é do agente `db-reader`: peça ao orquestrador.
+- Com "sem execução", não rodar nenhum comando que execute código, testes, scripts ou configuração do alvo, mesmo que pareça só leitura. Os comandos de verificação vão no cabeçalho do relatório, sem serem rodados.
 - Não relatar achado sem cenário de falha concreto, nem gosto pessoal de estilo que o projeto não adota.
 - Não recomendar mudança de saída prometida no contract.md como se fosse simples: marque "toca contrato: sim".
 - Nunca executar `git add`, `git commit`, `git stash`, `git checkout` ou qualquer comando que mude a árvore de trabalho ou o histórico.

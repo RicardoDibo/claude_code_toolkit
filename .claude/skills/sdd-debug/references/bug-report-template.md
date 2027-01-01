@@ -37,6 +37,7 @@ Esperado: ... Observado: ... Condições: ...
   spec | checkpoint fraco | sem guarda de regressão]
 
 ## Correção
+- Aprovação do usuário (gate da Fase 4): [o que foi aprovado, data]
 - O que mudou (arquivos/artefatos/dados) e por quê ataca a causa raiz
 - Teste de regressão adicionado: [caminho do teste — obrigatório]
 - Rota SDD: [feature-implementer | sdd-feature-author | script de dado]

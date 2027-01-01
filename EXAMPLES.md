@@ -34,6 +34,7 @@ Fase 0: transcrição do print ("PATCH /api/tasks/9f2 → 200; card ausente
 na coluna Done"); teoria do usuário vs contract F04: o contrato diz que
 task.completed é emitido — spec F03 diz que o board escuta board.updated.
 Fase 4: classificação = INTEGRAÇÃO (gap na Matriz: evento errado).
+GATE: você vê a causa e a correção proposta e aprova.
 Fase 5: sdd-feature-author corrige contratos F03/F04 + cenário novo →
 feature-implementer aplica → regressão verde.
 $ /commit  → fix(kanban): listen to task.completed ... Refs: docs/debug/BUG-...
@@ -87,6 +88,7 @@ missing from Done column"); user's theory vs contract F04: the contract
 says task.completed is emitted — spec F03 says the board listens for
 board.updated.
 Phase 4: classification = INTEGRATION (Matrix gap: wrong event).
+GATE: you see the cause and the proposed fix, and approve.
 Phase 5: sdd-feature-author fixes contracts F03/F04 + new scenario →
 feature-implementer applies it → regression suite green.
 $ /commit  → fix(kanban): listen to task.completed ... Refs: docs/debug/BUG-...

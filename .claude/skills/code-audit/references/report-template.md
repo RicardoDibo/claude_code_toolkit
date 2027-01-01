@@ -10,7 +10,7 @@ docs/audit/
     ├── coverage-ledger.md       ← audit-recon cria; o orquestrador atualiza os status com os retornos dos hunters (Fases 2–3)
     ├── candidates-scanners.md   ← security-hunter modo scanners (Fase 2)
     ├── candidates-<classe>.md   ← security-hunter modo caça/critic (Fase 3)
-    ├── raw/                     ← saída bruta dos scanners (sugerir no .gitignore)
+    ├── raw/                     ← saída bruta dos scanners (sugerir no .gitignore); a do trufflehog é apagada na Fase 2
     └── AUDIT.md                 ← orquestrador (Fase 6); Decisão e Resultado depois
 ```
 

@@ -50,7 +50,17 @@ Causa raiz com cadeia de evidências explícita: A (print transcrito) + B (log/S
 
 Classifique: **código** (artefato certo, implementação diverge) | **spec/contrato** (implementação cumpre artefato errado/ambíguo) | **dado** (estado inválido — descubra COMO chegou lá, esse é o bug real) | **integração** (contratos individuais ok, fronteira mal definida — gap na Matriz).
 
+**Gate — antes de corrigir.** Mostre ao usuário, numa só mensagem:
+- a causa raiz, a cadeia de evidências e a classificação;
+- a correção proposta: arquivos ou artefatos que mudam, o que muda em cada um e o teste de regressão;
+- se a causa é **dado**: o script completo, o ambiente em que vai rodar, quantas linhas afeta (contadas via SELECT) e como reverter;
+- à parte, qualquer mudança em saída prometida num contract.md.
+
+AGUARDE a aprovação explícita. O pedido inicial ("corrige esse bug") não conta: ele veio antes do diagnóstico. Até a resposta, só o teste ou script de reprodução da Fase 2 pode ser criado; nenhum código, artefato ou dado é alterado, nem por você nem por agente. Se a correção mudar de escopo depois da aprovação, volte a este gate.
+
 ## Fase 5 — Correção roteada
+Só começa com o gate da Fase 4 aprovado, e aplica somente o que foi aprovado.
+
 - **Código** → correção mínima na causa raiz + teste da Fase 2 promovido a regressão. Delegue ao `feature-implementer`: aplicar SOMENTE esta correção, re-rodar checkpoints, sem tocar saídas do contract.md.
 - **Spec/contrato** → skill `sdd-feature-author` atualiza artefato + CA novo ANTES de tocar código; breaking em saída prometida exige aprovação do usuário primeiro.
 - **Dado** → script de correção reversível (nunca UPDATE ad-hoc sem registro) + correção da validação que permitiu o estado; `db-reader` valida antes/depois.
@@ -62,6 +72,7 @@ Correção verificada = commit via fluxo `/commit` (tipo `fix`, corpo referencia
 Use `references/bug-report-template.md` (leia antes). Salve em `docs/debug/BUG-<data>-<slug>.md`. Se existir `debug/` na raiz (layout antigo), proponha `git mv debug docs/debug` e mova só com aprovação; recusado, inclua `debug/` no Grep. Antes de cada sessão nova, Grep em `docs/debug/` por sintomas parecidos — bugs recorrentes são reconhecidos, não re-investigados.
 
 ## Regras da sessão
+- Nenhuma correção (código, artefato ou dado) antes da aprovação no gate da Fase 4.
 - Nunca proponha "limpar cache / reinstalar / try-catch" como primeira resposta — supressão de sintoma não é debug.
 - Erro transcrito > erro lembrado. Código lido > código presumido. Dado consultado > dado imaginado.
 - 3 rodadas de hipóteses sem confirmação → pare e re-examine o delta; a premissa costuma estar errada.
